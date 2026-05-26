@@ -33,7 +33,7 @@ export class RegistrationPage extends BasePage {
 
   async navigate() {
     await this.page.goto('/registration/student');
-    await this.page.waitForLoadState('networkidle');
+    await this.page.locator('input[name="name"]').waitFor({ state: 'visible', timeout: 15000 });
   }
 
   // ── Step 1: Fill all personal information ────────────────────────────────────
@@ -80,7 +80,7 @@ export class RegistrationPage extends BasePage {
   // ── Step 2: School and academic information ───────────────────────────────────
 
   async fillStep2(data: StudentData) {
-    await this.page.waitForLoadState('networkidle');
+    await this.page.locator('[id="education.school"]').waitFor({ state: 'visible', timeout: 15000 });
 
     if (!data.skipSchool) {
       await this.selectMuiOptionByIndex('[id="education.school"]', 1);
@@ -104,13 +104,12 @@ export class RegistrationPage extends BasePage {
 
   async clickNext() {
     await this.page.locator('button[type="submit"]:has-text("Next")').click();
-    await this.page.waitForLoadState('networkidle');
-    await this.page.waitForTimeout(500);
+    await this.page.waitForTimeout(1500);
   }
 
   async submitForm() {
     await this.page.locator('button[type="submit"]:has-text("Submit")').click();
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForTimeout(2000);
   }
 
   // ── Assertions ───────────────────────────────────────────────────────────────

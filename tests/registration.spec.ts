@@ -63,7 +63,7 @@ test.describe('TC01 - Student Registration (Egypt)', () => {
     console.log(`📬 Waiting for verification email at ${studentData.email}...`);
     const verificationLink = await waitForVerificationLink(emailUsername);
     await page.goto(verificationLink);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     saveLoginCredentials(studentData.email, studentData.password);
     console.log('✅ PASS: Registration complete — email verified automatically.');

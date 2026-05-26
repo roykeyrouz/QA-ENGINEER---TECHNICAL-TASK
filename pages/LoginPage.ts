@@ -8,12 +8,12 @@ export class LoginPage extends BasePage {
 
   async navigate() {
     await this.page.goto('/');
-    await this.page.waitForLoadState('networkidle');
+    await this.page.getByRole('button', { name: /login/i }).waitFor({ state: 'visible', timeout: 15000 });
   }
 
   async clickLoginButton() {
     await this.page.getByRole('button', { name: /login/i }).first().click();
-    await this.page.waitForLoadState('networkidle');
+    await this.page.locator('input[name="email"]').waitFor({ state: 'visible', timeout: 10000 });
   }
 
   async login(email: string, password: string) {
@@ -21,7 +21,7 @@ export class LoginPage extends BasePage {
     await this.page.locator('input[name="password"]').fill(password);
     await this.uncheckSchoolCheckbox();
     await this.page.getByRole('button', { name: /login|sign in/i }).click();
-    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForLoadState('domcontentloaded');
   }
 
   async isLoggedIn(): Promise<boolean> {
