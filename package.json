@@ -1,0 +1,20 @@
+{
+  "name": "estests-qa-automation",
+  "version": "1.0.0",
+  "description": "QA Automation for estests.com - Student Registration & Login",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:registration": "npx playwright test tests/registration.spec.ts",
+    "test:login": "npx playwright test tests/login.spec.ts",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "report": "npx playwright show-report",
+    "setup": "npx ts-node scripts/setup-fixtures.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
