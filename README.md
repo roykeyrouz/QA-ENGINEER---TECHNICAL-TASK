@@ -31,11 +31,40 @@ Built with **Playwright + TypeScript** using the **Page Object Model** pattern.
 
 ## Setup
 
+### Prerequisites
+
+- [Node.js 18+](https://nodejs.org/) installed
+- [Git](https://git-scm.com/) installed
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/roykeyrouz/QA-ENGINEER---TECHNICAL-TASK.git
+cd QA-ENGINEER---TECHNICAL-TASK
+```
+
+### 2. Install dependencies
+
 ```bash
 npm install
+```
+
+### 3. Install Playwright browser
+
+```bash
 npx playwright install chromium
+```
+
+### 4. Generate test fixture images
+
+The registration form requires three file uploads (photo, national ID, passport).  
+This command creates minimal valid PNG images in the `fixtures/` folder:
+
+```bash
 npm run setup
 ```
+
+> No `.env` file or manual configuration is needed — credentials are saved and loaded automatically between TC01 and TC02.
 
 ---
 
