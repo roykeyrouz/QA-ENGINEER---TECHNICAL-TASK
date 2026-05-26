@@ -55,15 +55,6 @@ npm install
 npx playwright install chromium
 ```
 
-### 4. Generate test fixture images
-
-The registration form requires three file uploads (photo, national ID, passport).  
-This command creates minimal valid PNG images in the `fixtures/` folder:
-
-```bash
-npm run setup
-```
-
 > No `.env` file or manual configuration is needed — credentials are saved and loaded automatically between TC01 and TC02.
 
 ---
