@@ -82,7 +82,7 @@ test.describe('TC01 - Student Registration (Egypt)', () => {
   test('Verify Register With Empty Email Function Testing', async ({ page }) => {
     const reg = await RegisterStudent(page, { email: '' }, false);
     const errors = await reg.getValidationErrors();
-    expect(errors.length, 'Should show at least one error').toBeGreaterThan(0);
+    expect(errors).toContain('Please enter at least your first 4 names');
     console.log(`✅ PASS: ${errors}`);
   });
 
@@ -97,7 +97,7 @@ test.describe('TC01 - Student Registration (Egypt)', () => {
   test('Verify Register With Empty Name Function Testing', async ({ page }) => {
     const reg = await RegisterStudent(page, { name: '' }, false);
     const errors = await reg.getValidationErrors();
-    expect(errors.length, 'Should show at least one error').toBeGreaterThan(0);
+    expect(errors).toContain('Please enter at least your first 4 names');
     console.log(`✅ PASS: ${errors}`);
   });
 
