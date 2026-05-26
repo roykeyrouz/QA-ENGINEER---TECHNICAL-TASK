@@ -82,7 +82,7 @@ test.describe('TC01 - Student Registration (Egypt)', () => {
   test('Verify Register With Empty Email Function Testing', async ({ page }) => {
     const reg = await RegisterStudent(page, { email: '' }, false);
     const errors = await reg.getValidationErrors();
-    expect(errors).toContain('Please enter at least your first 4 names');
+    expect(errors).toContain('Enter your email');
     console.log(`✅ PASS: ${errors}`);
   });
 
